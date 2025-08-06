@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KCET Choice Submission</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+
+    .form-container {
+      max-width: 500px;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .success {
+      color: green;
+      margin-top: 10px;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>KCET Choice Submission</h2>
+    <form id="kcetForm">
+      <label for="name">Student Name</label>
+      <input type="text" id="name" required />
+
+      <label for="cet">CET Number</label>
+      <input type="text" id="cet" required />
+
+      <label for="choice">Select Choice</label>
+      <select id="choice" required>
+        <option value="">-- Select --</option>
+        <option value="Choice 1">Choice 1 – Accept & Report</option>
+        <option value="Choice 2">Choice 2 – Accept & Wait</option>
+        <option value="Choice 3">Choice 3 – Reject & Wait</option>
+        <option value="Choice 4">Choice 4 – Reject & Exit</option>
+      </select>
+
+      <label for="remarks">Remarks (optional)</label>
+      <textarea id="remarks" rows="3"></textarea>
+
+      <button type="submit">Submit</button>
+      <div id="response" class="success"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("kcetForm");
+    const responseDiv = document.getElementById("response");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const data = {
+        name: document.getElementById("name").value,
+        cet: document.getElementById("cet").value,
+        choice: document.getElementById("choice").value,
+        remarks: document.getElementById("remarks").value
+      };
+
+      fetch("https://script.google.com/macros/s/AKfycbwaAHhqMGW2Ypm8JvAg532kx8BwAWQoWzn5eUEu1xOx73t_eIuwbICUxWSXLzWi9xgs/exec", {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: {
+          "Content-Type": "application/json"
+        }
+      })
+      .then(res => res.text())
+      .then(response => {
+        responseDiv.textContent = "✅ Submitted successfully!";
+        form.reset();
+        setTimeout(() => responseDiv.textContent = '', 3000);
+      })
+      .catch(error => {
+        responseDiv.textContent = "❌ Submission failed. Try again.";
+        responseDiv.className = "error";
+        console.error("Error:", error);
+      });
+    });
+  </script>
+
+</body>
+</html>
